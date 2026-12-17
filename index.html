@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QPC Match Maker Live</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>🏓 QPC MATCH MAKER</h2>
+  <small>QUIAPO PICKLEBALL CREW</small>
+  <span id="connection">Connecting...</span>
+</header>
+
+<main>
+  <section id="home" class="page active">
+    <h2>Dashboard</h2>
+    <div class="stats">
+      <div><small>Players</small><b id="playersCount">0</b></div>
+      <div><small>Matches</small><b id="matchesCount">0</b></div>
+      <div><small>Completed</small><b id="completedCount">0</b></div>
+      <div><small>Pending</small><b id="pendingCount">0</b></div>
+    </div>
+
+    <h3>Current Match</h3>
+    <div class="card" id="dashboardCurrent">Waiting for match...</div>
+
+    <h3>Next Match</h3>
+    <div class="card" id="dashboardNext">Waiting for match...</div>
+
+    <h3>Top Players</h3>
+    <div id="topPlayers"></div>
+  </section>
+
+  <section id="players" class="page">
+    <h2>Players</h2>
+    <div id="adminAddPlayer" class="card hidden">
+      <input id="newPlayer" placeholder="Player name">
+      <button onclick="addPlayer()">Add Player</button>
+    </div>
+    <div id="playerList"></div>
+  </section>
+
+  <section id="setup" class="page">
+    <h2>Match Setup</h2>
+    <div class="card">
+      <label>Game Mode</label>
+      <select id="gameType">
+        <option>Tournament</option>
+        <option>Open Play</option>
+      </select>
+
+      <label>Pairing</label>
+      <select id="pairingType" onchange="toggleFixed()">
+        <option value="Blind">Blind Pairing</option>
+        <option value="Fixed">Fixed Pairing</option>
+      </select>
+
+      <div id="fixedArea" class="hidden">
+        <h3>Fixed Teams</h3>
+        <select id="fixed1"></select>
+        <select id="fixed2"></select>
+        <button onclick="addFixedTeam()">Add Team</button>
+        <div id="fixedList"></div>
+      </div>
+
+      <label>Number of Courts</label>
+      <input type="number" id="courts" value="2" min="1">
+
+      <label>Number of Rounds</label>
+      <input type="number" id="rounds" value="5" min="1">
+
+      <button class="primary" onclick="generateMatches()">GENERATE MATCH QUEUE</button>
+    </div>
+  </section>
+
+  <section id="matches" class="page">
+    <h2>Match Center</h2>
+    <div class="card">
+      <span class="tag">CURRENT MATCH</span>
+      <div id="currentMatch">No active match.</div>
+      <div id="scoreArea"></div>
+    </div>
+
+    <h3>Next Match</h3>
+    <div class="card next" id="nextMatch">No next match.</div>
+
+    <h3>Upcoming Matches</h3>
+    <div id="upcoming"></div>
+  </section>
+
+  <section id="records" class="page">
+    <h2>Ratings & Records</h2>
+    <div id="ratingList"></div>
+    <h3>Match History</h3>
+    <div id="history"></div>
+  </section>
+
+  <section id="admin" class="page">
+    <h2>Admin Panel</h2>
+    <div id="loginBox" class="card">
+      <h3>Admin Login</h3>
+      <input id="email" type="email" placeholder="Admin email">
+      <input id="password" type="password" placeholder="Password">
+      <button class="primary" onclick="adminLogin()">LOGIN</button>
+      <p id="loginMessage"></p>
+    </div>
+
+    <div id="adminBox" class="card hidden">
+      <h3>Administrator</h3>
+      <p>Logged in successfully.</p>
+      <button class="danger" onclick="adminLogout()">LOGOUT</button>
+      <button onclick="resetSession()">Reset Session</button>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">⌂<small>Home</small></button>
+  <button onclick="showPage('players',this)">♟<small>Players</small></button>
+  <button onclick="showPage('setup',this)">＋<small>Setup</small></button>
+  <button onclick="showPage('matches',this)">🏓<small>Matches</small></button>
+  <button onclick="showPage('records',this)">▤<small>Records</small></button>
+  <button onclick="showPage('admin',this)">⚙<small>Admin</small></button>
+</nav>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f5f1;
+  color: #173c2d;
+  padding-bottom: 85px;
+}
+
+header {
+  background: #123d30;
+  color: white;
+  padding: 19px 12px;
+  text-align: center;
+  border-bottom: 4px solid #91c59c;
+}
+
+header h2 {
+  font-size: 21px;
+}
+
+header small {
+  color: #c5ddca;
+  letter-spacing: 2px;
+}
+
+#connection {
+  display: block;
+  font-size: 11px;
+  margin-top: 8px;
+  color: #a9e5b9;
+}
+
+main {
+  padding: 15px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+h2 {
+  margin-bottom: 17px;
+}
+
+h3 {
+  margin: 20px 0 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.stats div {
+  background: white;
+  padding: 17px;
+  border-radius: 12px;
+  border-left: 4px solid #26744c;
+}
+
+.stats small, small {
+  color: #718579;
+}
+
+.stats b {
+  display: block;
+  font-size: 26px;
+  margin-top: 7px;
+}
+
+.card, .player-card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 7px #0000000b;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 14px;
+  border: 1px solid #cbd9ce;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+label {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+button {
+  border: 0;
+  padding: 11px 14px;
+  background: #256a47;
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  margin: 3px;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  background: #145438;
+  padding: 15px;
+  margin-top: 12px;
+}
+
+.danger {
+  background: #b73737;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tag {
+  display: inline-block;
+  background: #e0f1e5;
+  color: #17623c;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.team {
+  text-align: center;
+  background: #edf5ef;
+  padding: 13px;
+  margin: 7px 0;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.vs {
+  text-align: center;
+  color: #839489;
+  font-weight: bold;
+  padding: 6px;
+}
+
+.next {
+  border-left: 4px solid #d3a33e;
+}
+
+.score {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.score input {
+  text-align: center;
+  font-size: 20px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.player-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.bar {
+  height: 8px;
+  background: #e4ece6;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 7px 0;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #329666;
+}
+
+.record {
+  padding: 12px 4px;
+  border-bottom: 1px solid #e4eae5;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  background: #123d30;
+  padding: 8px 2px calc(8px + env(safe-area-inset-bottom));
+  z-index: 10;
+  box-shadow: 0 -3px 12px #0002;
+}
+
+nav button {
+  background: transparent;
+  color: #bcd2c2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 5px 1px;
+  font-size: 18px;
+}
+
+nav button small {
+  color: inherit;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+nav button.active {
+  color: #a5e5b7;
+  background: #ffffff18;
+}
+
+@media(min-width:600px) {
+  .stats {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
